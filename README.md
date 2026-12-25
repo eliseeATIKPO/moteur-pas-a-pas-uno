@@ -30,6 +30,7 @@ Boutons de l'étape 02 : bleu sur D2 (PD2, sens normal) et rouge sur D3 (PD3, se
 |---|---|---|
 | [`01-sequence-demi-pas`](01-sequence-demi-pas/main.c) | Séquence de 8 phases (demi-pas) écrite en dur dans `PORTB`. Le moteur tourne dans un seul sens. | 5 ms |
 | [`02-fonction-et-boutons`](02-fonction-et-boutons/main.c) | Tableau des 8 phases, fonction `faire_un_pas(sens)` avec retour au début du tableau dans les deux sens, deux boutons (un par sens). | 1 ms |
+| [`03-timer1-va-et-vient`](03-timer1-va-et-vient/main.c) | Le Timer1 inverse le sens toutes les secondes, par interruption. Les boutons ne sont pas utilisés. | 1 ms |
 
 Chaque dossier contient un seul fichier `main.c` qui compile seul.
 
@@ -42,6 +43,12 @@ Chaque dossier contient un seul fichier `main.c` qui compile seul.
 Étape 02 :
 
 ![Code de l'étape 02](images/code-02-fonction-et-boutons.png)
+
+Étape 03 :
+
+![Code de l'étape 03](images/code-03-timer1-va-et-vient.png)
+
+Réglage du Timer1 : mode 12 (CTC, retour à 0 sur `ICR1`), prédiviseur N = 1024, `ICR1` = 15624, interruption `TIMER1_CAPT`. L'horloge de 16 MHz divisée par 1024 donne 15 625 coups par seconde. Le compteur part de 0, donc 15624 donne exactement 1 s.
 
 ## Compiler et envoyer à la carte
 
@@ -59,6 +66,7 @@ Paquets Ubuntu utilisés : `gcc-avr`, `avr-libc`, `avrdude`.
 
 - Étape 01 : le moteur tourne régulièrement dans un sens (essai du 22 décembre 2026).
 - Étape 02 : les deux boutons commandent le moteur dans un sens ou dans l'autre (essai du 23 décembre 2026).
+- Étape 03 : le moteur change de sens toutes les secondes (essai du 24 décembre 2026).
 
 Photos du montage :
 
@@ -72,6 +80,7 @@ Vidéos :
 
 - [Étape 01 : rotation dans un seul sens](images/demo-01-sequence.mp4)
 - [Étape 02 : bouton bleu, sens normal, puis bouton rouge, sens inverse](images/demo-02-boutons.mp4)
+- [Étape 03 : le Timer1 inverse le sens chaque seconde](images/demo-03-timer1.mp4)
 
 ## Limites actuelles
 
@@ -85,7 +94,7 @@ Vidéos :
 
 Ces étapes ne sont pas encore réalisées :
 
-- cadence réglable avec un timer (Timer1) à la place de `_delay_ms` ;
+- cadence des pas donnée par le Timer1 à la place de `_delay_ms`, avec les boutons pour le sens ;
 - rampe de vitesse au démarrage et à l'arrêt ;
 - commandes envoyées par la liaison série (UART) ;
 - mesures (vitesse maximale sans perte de pas, erreur de position) et courbes.
